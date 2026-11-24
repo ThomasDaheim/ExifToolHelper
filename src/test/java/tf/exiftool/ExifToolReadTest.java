@@ -94,6 +94,18 @@ class ExifToolReadTest {
     }
 
     @Test
+    void readJsonWithoutNumericGivesPrintedValues() throws IOException {
+        // GeoTagger plan 11: e.g. Composite:LensID is a lens name only without -n
+        final Path file = jpeg(dir.resolve("printed.jpg"));
+        exifTool.execute(List.of("-overwrite_original", "-ExifIFD:ExposureTime#=0.0003125", file.toString()));
+
+        final List<String> tags = List.of("ExifIFD:ExposureTime");
+        assertEquals("1/3200", exifTool.readJson(List.of(file), tags, List.of(), false).get(0).get("ExifIFD:ExposureTime"));
+        assertEquals(0.0003125, ((Number) exifTool.readJson(List.of(file), tags, List.of(), true).get(0)
+                .get("ExifIFD:ExposureTime")).doubleValue(), 1e-12);
+    }
+
+    @Test
     void emptyFileListGivesEmptyResult() {
         assertTrue(exifTool.readJson(List.of(), List.of("XMP-photoshop:City")).isEmpty());
     }

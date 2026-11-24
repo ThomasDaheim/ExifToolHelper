@@ -11,6 +11,8 @@ try (ExifTool exifTool = new ExifTool(Path.of("C:/Tools/exiftool.exe"))) {
 
     // selected tags of several files: "-json -n -G1", i.e. numeric values and keys like "Composite:GPSLatitude"
     List<Map<String, Object>> tags = exifTool.readJson(List.of(photo), List.of("Composite:GPSLatitude", "XMP-photoshop:City"));
+    // the same with the values as ExifTool prints them (without "-n"), e.g. a lens name for "Composite:LensID"
+    List<Map<String, Object>> printed = exifTool.readJson(List.of(photo), List.of("Composite:LensID"), List.of(), false);
 
     // all tags of one file, human readable - e.g. for an "image info" view
     Map<String, String> allTags = exifTool.readAllTags(photo);

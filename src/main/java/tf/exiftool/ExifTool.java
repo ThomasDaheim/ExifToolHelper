@@ -122,10 +122,24 @@ public class ExifTool implements AutoCloseable {
      * @return one map per file: "SourceFile" plus the found tags
      */
     public List<Map<String, Object>> readJson(List<Path> files, List<String> tags, List<String> options) {
+        return readJson(files, tags, options, true);
+    }
+
+    /**
+     * Same as {@link #readJson(List, List, List)}, with the values as ExifTool prints them on request - e.g.
+     * "Composite:LensID" is a lens name only without "-n" (GeoTagger plan 11).
+     *
+     * @param files files to read - an empty list gives an empty result without calling ExifTool
+     * @param tags tag names without leading "-", e.g. "Composite:LensID"
+     * @param options ExifTool options as they are passed on the command line, e.g. "-fast2"
+     * @param numeric true: "-n", numbers are numeric; false: the printed values, e.g. "1/3200" for an exposure time
+     * @return one map per file: "SourceFile" plus the found tags
+     */
+    public List<Map<String, Object>> readJson(List<Path> files, List<String> tags, List<String> options, boolean numeric) {
         if (files.isEmpty()) {
             return List.of();
         }
-        final List<String> args = new ArrayList<>(List.of("-json", "-n", "-G1"));
+        final List<String> args = new ArrayList<>(numeric ? List.of("-json", "-n", "-G1") : List.of("-json", "-G1"));
         args.addAll(options);
         tags.forEach(tag -> args.add("-" + tag));
         files.forEach(file -> args.add(file.toAbsolutePath().toString()));
