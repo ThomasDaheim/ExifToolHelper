@@ -1,5 +1,7 @@
 # ExifToolHelper
-Java wrapper for [ExifTool](https://exiftool.org) used in my other repos. Current version: v0.1
+Java wrapper for [ExifTool](https://exiftool.org) used in my other repos. Current version: v1.0
+
+Used by [GeoTagger](https://github.com/ThomasDaheim/GeoTagger) 1.0.
 
 ExifTool is started once with `-stay_open` and then gets all commands through that one process - much faster than one ExifTool call per file. No JavaFX, so it can be used from command line tools as well. The only dependency is Jackson for the JSON output of ExifTool.
 

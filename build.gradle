@@ -17,7 +17,8 @@ plugins {
 }
 
 group = 'tf.ExifToolHelper'
-version = '0.1'
+// 1.0 together with GeoTagger 1.0 (user decision 29.11.2026)
+version = '1.0'
 description = 'ExifTool wrapper for ThomasDaheim Java applications'
 
 java {
