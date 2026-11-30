@@ -27,6 +27,10 @@ try (ExifTool exifTool = new ExifTool(Path.of("C:/Tools/exiftool.exe"))) {
 }
 ```
 
+`ExifToolLocator` finds ExifTool and checks a configured one: `findOnPath()` gives exiftool(.exe) from the first PATH entry that has it, `version(path)` asks it for its version (and fails for anything that isn't ExifTool) - e.g. for a "Check" button in the preferences.
+
+GPXEditor's MakeImageJSON uses ExifToolHelper since GPXEditor 6.0 (in development).
+
 `ExifTool` is thread safe: commands from several threads are executed one after the other. If the process crashes or doesn't answer within the timeout (default 60 seconds), it is restarted and the command is retried once.
 
 ## Notes
